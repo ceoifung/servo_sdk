@@ -1,94 +1,76 @@
 import os
 
-# 获取当前文件夹路径
-current_folder = os.getcwd()
+ROOT = os.getcwd()
+SKIP_SUFFIX = (".html", ".py")
 
-# 创建HTML内容
-html_content = """
-<!DOCTYPE html>
-<html lang="en">
+
+def rel_url(path):
+    return os.path.relpath(path, ROOT).replace("\\", "/")
+
+
+def render_dir(path, depth):
+    name = os.path.basename(path)
+    if name.startswith("."):
+        return ""
+
+    indent = "  " * depth
+    label = "./" if os.path.abspath(path) == os.path.abspath(ROOT) else rel_url(path) + "/"
+    files = []
+    folders = []
+    for entry in sorted(os.listdir(path), key=str.lower):
+        if entry.startswith("."):
+            continue
+        full = os.path.join(path, entry)
+        if os.path.isdir(full):
+            folders.append(full)
+        elif not entry.endswith(SKIP_SUFFIX):
+            files.append(full)
+
+    html = f'{indent}<li class="folder">{label}\n'
+    if files or folders:
+        html += f'{indent}  <ul>\n'
+        for full in files:
+            url = rel_url(full)
+            html += f'{indent}    <li><a href="{url}">{os.path.basename(full)}</a></li>\n'
+        for full in folders:
+            html += render_dir(full, depth + 2)
+        html += f'{indent}  </ul>\n'
+    html += f'{indent}</li>\n'
+    return html
+
+
+html_content = """<!DOCTYPE html>
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>XiaoRGEEK Servo SDK repo</title>
     <style>
+        :root { color-scheme: light; }
         body {
             font-family: Arial, sans-serif;
             margin: 20px;
+            background: #ffffff;
+            color: #1a1a1a;
         }
-        h1 {
-            color: #333;
-        }
-        ul {
-            list-style-type: none;
-            padding: 0;
-        }
-        li {
-            margin: 5px 0;
-        }
-        a {
-            color: #007BFF;
-            text-decoration: none;
-        }
-        a:hover {
-            text-decoration: underline;
-        }
-        .folder {
-            font-weight: bold;
-        }
-        .files {
-            margin-left: 20px;
-        }
+        h1 { color: #1a1a1a; }
+        p { color: #1a1a1a; }
+        ul { list-style-type: none; padding-left: 20px; }
+        li { margin: 5px 0; }
+        a { color: #0A59F7; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .folder { font-weight: bold; }
     </style>
 </head>
 <body>
     <h1>XiaoRGEEK Servo SDK</h1>
+    <p>舵机扩展目录：<a href="extensions/catalog.json">extensions/catalog.json</a></p>
     <ul>
-"""
-
-def add_to_html(path, indent=0):
-    global html_content
-    # 获取路径的相对路径
-    rel_path = os.path.relpath(path, current_folder)
-    if os.path.isdir(path):
-        # 跳过隐藏目录（如 .git）
-        if os.path.basename(path).startswith('.'):
-            return
-        # 文件夹路径在同一行显示
-        html_content += f'{"  " * indent}<li class="folder">{rel_path}/</li>\n'
-        html_content += f'{"  " * indent}<ul>\n'
-        # 列出文件
-        files = [entry for entry in sorted(os.listdir(path)) if os.path.isfile(os.path.join(path, entry))]
-        if files:
-            html_content += f'{"  " * (indent + 1)}<ul class="files">\n'
-            for entry in files:
-                # 跳过 .html 和 .py 文件
-                if entry.endswith(('.html', '.py')):
-                    continue
-                html_content += f'{"  " * (indent + 2)}<li><a href="{rel_path}/{entry}">{entry}</a></li>\n'
-            html_content += f'{"  " * (indent + 1)}</ul>\n'
-        # 递归处理子文件夹
-        for entry in sorted(os.listdir(path)):
-            entry_path = os.path.join(path, entry)
-            if os.path.isdir(entry_path) and not entry.startswith('.'):
-                add_to_html(entry_path, indent + 1)
-        html_content += f'{"  " * indent}</ul>\n'
-    else:
-        # 跳过 .html 和 .py 文件
-        if path.endswith(('.html', '.py')):
-            return
-        html_content += f'{"  " * indent}<li class="files"><a href="{rel_path}">{os.path.basename(path)}</a></li>\n'
-
-# 从当前文件夹开始递归添加内容
-add_to_html(current_folder)
-
-html_content += """
-    </ul>
+""" + render_dir(ROOT, 2) + """    </ul>
 </body>
 </html>
 """
 
-# 将HTML内容写入index.html文件
 with open("index.html", "w", encoding="utf-8") as html_file:
     html_file.write(html_content)
 
