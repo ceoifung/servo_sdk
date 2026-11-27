@@ -64,8 +64,11 @@ html_content = """<!DOCTYPE html>
 </head>
 <body>
     <h1>XiaoRGEEK Servo SDK</h1>
-    <p>舵机扩展目录：<a href="extensions/catalog.json">extensions/catalog.json</a></p>
-    <ul>
+""" + (
+    '    <p>舵机扩展目录：<a href="extensions/catalog.json">extensions/catalog.json</a></p>\n'
+    if os.path.isfile(os.path.join(ROOT, "extensions", "catalog.json"))
+    else ""
+) + """    <ul>
 """ + render_dir(ROOT, 2) + """    </ul>
 </body>
 </html>
