@@ -3,7 +3,7 @@ globalThis.Extension = class Extension {
     return {
       id: "xr-s270e",
       name: "XR-S270E",
-      description: "德晟总线舵机。可设置中值，改 ID、波特率和扭矩。中值重新上电后生效。",
+      description: "S270E总线舵机，磁编码舵机，主要用于机器狗系列。可设置中值，改 ID、波特率和扭矩。中值重新上电后生效。",
       version: "1.0.0",
       cover: "cover.png",
       baudrates: [9600, 19200, 38400, 57600, 115200, 230400, 460800, 500000, 1000000],

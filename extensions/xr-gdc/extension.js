@@ -4,7 +4,7 @@ globalThis.Extension = class Extension {
     return {
       id: "xr-s270g",
       name: "XR-S270G",
-      description: "协议 2 舵机。可改 ID、波特率、扭矩和中值，修改后会保存参数。监控含电流。",
+      description: "S270G舵机(已停产)。可改 ID、波特率、扭矩和中值，修改后会保存参数。监控含电流。",
       version: "1.0.0",
       cover: "cover.png",
       baudrates: [9600, 19200, 38400, 57600, 115200, 230400, 460800, 500000],

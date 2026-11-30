@@ -7,7 +7,7 @@ globalThis.Extension = class Extension {
     return {
       id: "xr-3230",
       name: "XR-3230",
-      description: "飞特总线舵机。参数表可读写，监控包含位置、速度、负载、电压、温度和电流。",
+      description: "3230总线舵机。参数表可读写，监控包含位置、速度、负载、电压、温度和电流。",
       version: "1.0.0",
       cover: "cover.png",
       baudrates: [1000000, 500000, 250000, 128000, 115200, 76800, 57600, 38400],

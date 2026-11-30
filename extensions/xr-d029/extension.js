@@ -3,7 +3,7 @@ globalThis.Extension = class Extension {
     return {
       id: "xr-d029",
       name: "XR-D029",
-      description: "飞特总线舵机。参数可读写，监控有位置、速度、负载、电压和温度。",
+      description: "D029总线舵机(用于Corgi Dog)。参数可读写，监控有位置、速度、负载、电压和温度。",
       version: "1.0.0",
       cover: "cover.png",
       baudrates: [500000, 250000, 128000, 115200, 76800, 57600, 38400],
