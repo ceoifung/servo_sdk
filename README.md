@@ -10,7 +10,7 @@
 
 | 路径 | 作用 |
 | --- | --- |
-| `extensions/<目录>/extension.js` | 型号驱动。说明、按钮和寄存器名使用中文。 |
+| `extensions/<目录>/extension.js` | 型号驱动。说明、按钮和寄存器名使用中文。字段怎么被软件执行，见 [舵机扩展开发说明](doc/extension.md)。 |
 | `extensions/<目录>/cover.png` | 封面。也接受 `cover.jpg`、`cover.jpeg`、`cover.webp`。 |
 | `extensions/locale-source.mjs` | 英文、西班牙文、俄文、日文。同一句中文只写一次。 |
 | `extensions/catalog.json`、`extensions/locales/` | 脚本生成，不要手改。 |
