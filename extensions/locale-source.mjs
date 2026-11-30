@@ -168,4 +168,10 @@ export const strings = {
   "锁舵时最大输出扭矩": ["Maximum torque while locked", "Par máximo con el servo bloqueado", "Максимальный момент при удержании", "ロック時の最大出力トルク"],
   "顺时针不灵敏区": ["Clockwise deadband", "Zona muerta horaria", "Мёртвая зона по часовой", "時計回りの不感帯"],
   "预留地址": ["Reserved address", "Dirección reservada", "Зарезервированный адрес", "予約アドレス"],
+  "使用说明": ["User guide", "Guía de uso", "Руководство", "取扱説明"],
+  "Arduino示例": ["Arduino examples", "Ejemplos para Arduino", "Примеры для Arduino", "Arduinoサンプル"],
+  "STM32示例": ["STM32 examples", "Ejemplos para STM32", "Примеры для STM32", "STM32サンプル"],
+  "树莓派示例": ["Raspberry Pi examples", "Ejemplos para Raspberry Pi", "Примеры для Raspberry Pi", "Raspberry Piサンプル"],
+  "内存表解析": ["Register map", "Mapa de registros", "Карта регистров", "メモリマップ"],
+  "通讯协议手册": ["Protocol manual", "Manual de protocolo", "Руководство по протоколу", "通信プロトコル解説"],
 };
