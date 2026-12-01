@@ -1,0 +1,23 @@
+{
+  "model.xr-s270g.desc": "Сервопривод S270G (снят с производства). Можно менять ID, скорость передачи, момент и центр; значения сохраняются. Контроль включает ток.",
+  "reg.id": "ID",
+  "reg.baud": "Скорость передачи",
+  "reg.angleLimit": "Ограничение угла (0,1°)",
+  "reg.replyDelay": "Задержка ответа (50 мкс)",
+  "reg.maxSpeed": "Максимальная скорость вращения",
+  "reg.maxOperatingCurrent": "Максимальный рабочий ток (0,1 А)",
+  "reg.maxPwmOutput": "Максимальный выход ШИМ",
+  "reg.controlResolution": "Точность управления (0,1°)",
+  "reg.stallProtectionWindow": "Время обнаружения заклинивания (0,1 с)",
+  "reg.voltageProtectionThreshold": "Порог защиты по напряжению (0,1 В)",
+  "reg.currentProtectionThreshold": "Порог защиты по току (0,1 А)",
+  "reg.temperatureProtectionThreshold": "Порог защиты по температуре (0,1 °C)",
+  "reg.torqueEnable": "Переключатель момента",
+  "reg.targetPosition": "Целевое положение",
+  "reg.status": "Текущее состояние",
+  "reg.position": "Текущее положение",
+  "reg.speed": "Текущая скорость",
+  "reg.current": "Текущий ток",
+  "reg.voltage": "Текущее напряжение",
+  "reg.temperature": "Текущая температура"
+}

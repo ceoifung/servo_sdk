@@ -1,0 +1,23 @@
+{
+  "model.xr-s270g.desc": "S270G servo (discontinued). ID, baud rate, torque, and center can be changed and are saved. Monitoring includes current.",
+  "reg.id": "ID",
+  "reg.baud": "Baud rate",
+  "reg.angleLimit": "Angle limit",
+  "reg.replyDelay": "Reply delay",
+  "reg.maxSpeed": "Maximum rotation speed",
+  "reg.maxOperatingCurrent": "Maximum operating current",
+  "reg.maxPwmOutput": "Maximum PWM output",
+  "reg.controlResolution": "Control resolution (0.1°)",
+  "reg.stallProtectionWindow": "Stall detection time (0.1 s)",
+  "reg.voltageProtectionThreshold": "Voltage protection threshold",
+  "reg.currentProtectionThreshold": "Current protection threshold (0.1 A)",
+  "reg.temperatureProtectionThreshold": "Temperature protection threshold",
+  "reg.torqueEnable": "Torque switch",
+  "reg.targetPosition": "Target position",
+  "reg.status": "Current status",
+  "reg.position": "Position",
+  "reg.speed": "Current speed",
+  "reg.current": "Current current",
+  "reg.voltage": "Voltage",
+  "reg.temperature": "Temperature"
+}

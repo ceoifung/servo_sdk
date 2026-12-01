@@ -1,0 +1,23 @@
+{
+  "model.xr-s270gab.desc": "Servo S270GAB para robots hexápodos. La posición está en unidades de 0,1°. El ID, la velocidad en baudios y el par se pueden cambiar y se guardan.",
+  "reg.id": "ID",
+  "reg.baud": "Velocidad en baudios",
+  "reg.systemConfig": "Opciones del sistema",
+  "reg.angleTrim": "Ajuste de ángulo",
+  "reg.angleLimit": "Límite de ángulo",
+  "reg.maxSpeed": "Velocidad máxima de giro",
+  "reg.maxOperatingCurrent": "Corriente máxima de trabajo",
+  "reg.maxPwmOutput": "Salida PWM máxima",
+  "reg.pidParameters": "Parámetros PID",
+  "reg.stallProtectionTime": "Tiempo de protección por bloqueo",
+  "reg.voltageProtectionThreshold": "Umbral de protección de voltaje",
+  "reg.temperatureProtectionThreshold": "Umbral de protección de temperatura",
+  "reg.torqueEnable": "Interruptor de par",
+  "reg.runTime": "Tiempo de giro",
+  "reg.servoMode": "Modo del servo",
+  "reg.status": "Estado actual",
+  "reg.position": "Posición actual",
+  "reg.speed": "Velocidad actual",
+  "reg.voltage": "Voltaje actual",
+  "reg.temperature": "Temperatura actual"
+}

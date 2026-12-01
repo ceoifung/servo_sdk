@@ -1,0 +1,23 @@
+{
+  "btn.move": "转到",
+  "btn.torqueOn": "使能扭矩",
+  "btn.torqueOff": "释放扭矩",
+  "btn.setCenter": "设置中值",
+  "btn.setId": "修改 ID",
+  "btn.setBaud": "修改波特率",
+  "btn.factoryReset": "恢复出厂",
+  "btn.silenceResponse": "关闭写应答",
+  "res.userGuide": "使用说明",
+  "res.protocol": "通信协议",
+  "res.protocolManual": "通讯协议手册",
+  "res.memoryTable": "内存表解析",
+  "res.arduinoExample": "Arduino示例",
+  "res.stm32Example": "STM32示例",
+  "res.raspberryExample": "树莓派示例",
+  "cap.position": "位置",
+  "cap.speed": "速度",
+  "cap.torque": "扭矩",
+  "cap.voltage": "电压",
+  "cap.temperature": "温度",
+  "cap.current": "电流"
+}

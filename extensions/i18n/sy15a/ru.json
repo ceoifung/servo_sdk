@@ -1,0 +1,23 @@
+{
+  "model.xr-sy15a.desc": "Шинный сервопривод SY15A для человекоподобных роботов. Можно менять ID, скорость передачи и момент. Таблица параметров доступна для чтения и записи, контроль включает ток.",
+  "reg.id": "ID сервопривода",
+  "reg.stallProtectionTime": "Время защиты от заклинивания",
+  "reg.minAngleLimit": "Минимальный угол",
+  "reg.maxAngleLimit": "Максимальный угол",
+  "reg.temperatureProtectionThreshold": "Порог защиты по температуре",
+  "reg.minVoltage": "Нижний предел напряжения",
+  "reg.maxVoltage": "Верхний предел напряжения",
+  "reg.maxTorque": "Максимальный момент",
+  "reg.unloadCondition": "Условие снятия нагрузки",
+  "reg.centerAdjust": "Коррекция центра",
+  "reg.baud": "Скорость передачи",
+  "reg.torqueEnable": "Переключатель момента",
+  "reg.targetPosition": "Целевое положение",
+  "reg.runTime": "Время движения",
+  "reg.current": "Текущий ток",
+  "reg.lock": "Флаг блокировки",
+  "reg.position": "Текущее положение",
+  "reg.speed": "Текущая скорость",
+  "reg.voltage": "Текущее напряжение",
+  "reg.temperature": "Текущая температура"
+}

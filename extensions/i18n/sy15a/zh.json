@@ -1,0 +1,23 @@
+{
+  "model.xr-sy15a.desc": "SY15A总线舵机，主要用于人形机器人设备。可改 ID、波特率和扭矩，参数表可读写，监控含电流。",
+  "reg.id": "ID",
+  "reg.stallProtectionTime": "堵转保护时间",
+  "reg.minAngleLimit": "最小角度限制",
+  "reg.maxAngleLimit": "最大角度限制",
+  "reg.temperatureProtectionThreshold": "温度保护阈值",
+  "reg.minVoltage": "最低输入电压",
+  "reg.maxVoltage": "最高输入电压",
+  "reg.maxTorque": "最大扭矩",
+  "reg.unloadCondition": "卸载条件",
+  "reg.centerAdjust": "中位调整",
+  "reg.baud": "波特率",
+  "reg.torqueEnable": "扭矩开关",
+  "reg.targetPosition": "目标位置",
+  "reg.runTime": "运行时间",
+  "reg.current": "当前电流",
+  "reg.lock": "锁标志",
+  "reg.position": "当前位置",
+  "reg.speed": "当前速度",
+  "reg.voltage": "当前电压",
+  "reg.temperature": "当前温度"
+}

@@ -1,0 +1,23 @@
+{
+  "model.xr-s270gab.desc": "S270GAB舵机，主要用于六足机器人设备。位置按 0.1°，可改 ID、波特率和扭矩，修改后保存参数。",
+  "reg.id": "ID",
+  "reg.baud": "波特率",
+  "reg.systemConfig": "系统配置参数",
+  "reg.angleTrim": "角度调整",
+  "reg.angleLimit": "角度限制",
+  "reg.maxSpeed": "最大转动速度",
+  "reg.maxOperatingCurrent": "最大工作电流",
+  "reg.maxPwmOutput": "最大PWM输出",
+  "reg.pidParameters": "PID参数",
+  "reg.stallProtectionTime": "堵转保护时间",
+  "reg.voltageProtectionThreshold": "电压保护阈值",
+  "reg.temperatureProtectionThreshold": "温度保护阈值",
+  "reg.torqueEnable": "扭矩开关",
+  "reg.runTime": "运行时间",
+  "reg.servoMode": "舵机模式设置",
+  "reg.status": "当前状态",
+  "reg.position": "当前位置",
+  "reg.speed": "当前速度",
+  "reg.voltage": "当前电压",
+  "reg.temperature": "当前温度"
+}

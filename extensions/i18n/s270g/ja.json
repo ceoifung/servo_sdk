@@ -1,0 +1,23 @@
+{
+  "model.xr-s270g.desc": "S270G サーボ（生産終了）。ID、ボーレート、トルク、中点は変更後に保存されます。監視には電流が含まれます。",
+  "reg.id": "ID",
+  "reg.baud": "ボーレート",
+  "reg.angleLimit": "角度制限（0.1°）",
+  "reg.replyDelay": "応答遅延時間（50µs）",
+  "reg.maxSpeed": "最大回転速度",
+  "reg.maxOperatingCurrent": "最大動作電流（0.1A）",
+  "reg.maxPwmOutput": "最大PWM出力",
+  "reg.controlResolution": "制御分解能（0.1°）",
+  "reg.stallProtectionWindow": "ストール検出時間（0.1秒）",
+  "reg.voltageProtectionThreshold": "電圧保護しきい値（0.1V）",
+  "reg.currentProtectionThreshold": "電流保護しきい値（0.1A）",
+  "reg.temperatureProtectionThreshold": "温度保護しきい値（0.1℃）",
+  "reg.torqueEnable": "トルクスイッチ",
+  "reg.targetPosition": "目標位置",
+  "reg.status": "現在状態",
+  "reg.position": "現在位置",
+  "reg.speed": "現在速度",
+  "reg.current": "現在電流",
+  "reg.voltage": "現在電圧",
+  "reg.temperature": "現在温度"
+}

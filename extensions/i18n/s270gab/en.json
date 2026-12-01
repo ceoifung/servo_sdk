@@ -1,0 +1,23 @@
+{
+  "model.xr-s270gab.desc": "S270GAB servo for hexapod robots. Position is in units of 0.1°. ID, baud rate, and torque can be changed and are saved.",
+  "reg.id": "ID",
+  "reg.baud": "Baud rate",
+  "reg.systemConfig": "System configuration",
+  "reg.angleTrim": "Angle adjustment",
+  "reg.angleLimit": "Angle limit",
+  "reg.maxSpeed": "Maximum rotation speed",
+  "reg.maxOperatingCurrent": "Maximum operating current",
+  "reg.maxPwmOutput": "Maximum PWM output",
+  "reg.pidParameters": "PID parameters",
+  "reg.stallProtectionTime": "Stall protection time",
+  "reg.voltageProtectionThreshold": "Voltage protection threshold",
+  "reg.temperatureProtectionThreshold": "Temperature protection threshold",
+  "reg.torqueEnable": "Torque switch",
+  "reg.runTime": "Run time",
+  "reg.servoMode": "Servo mode",
+  "reg.status": "Current status",
+  "reg.position": "Position",
+  "reg.speed": "Current speed",
+  "reg.voltage": "Voltage",
+  "reg.temperature": "Temperature"
+}

@@ -2,7 +2,7 @@
 
 一个型号是一个目录，里面有 `extension.js` 和封面。软件只调用 `Extension.getInfo()`，读出型号说明、寄存器和操作，再由软件自己组帧、收发和刷新界面。
 
-扩展不负责串口循环，也不要在 `extension.js` 里写界面或翻译表。中文是显示文字的原文。英文、西班牙文、俄文、日文写在 `extensions/locale-source.mjs`。`extensions/catalog.json` 和 `extensions/locales/` 由 `node extensions/build-catalog.mjs` 生成，不要手改。
+扩展不负责串口循环，也不要在 `extension.js` 里写界面或翻译表。中文是显示文字的原文，译文放在 `extensions/i18n/`，详见下面的「译文」。`extensions/catalog.json` 和 `extensions/locales/` 由 `node extensions/build-catalog.mjs` 生成，不要手改。
 
 ## 软件会自动做的事
 
@@ -57,7 +57,7 @@ globalThis.Extension = class Extension {
 
 `motion` 决定位置滑块的最小、最大和中位。`speed`、`accel` 是滑块旁边输入框的初值。运动指令里的 `time` 字段也使用这个加速度输入框，界面文字会显示成「时间」。
 
-`resources` 出现在型号的「资料」页。`name` 用中文，并写进译文表。压缩包链接显示为下载，其他链接显示为打开。
+`resources` 出现在型号的「资料」页。`name` 用中文，并给一个 `key`（公共资料用 `res.userGuide` 这类固定键，本型号独有的自己起）。压缩包链接显示为下载，其他链接显示为打开。
 
 ```js
 resources: [
@@ -81,13 +81,14 @@ resources: [
 ## 寄存器
 
 ```js
-reg(56, "当前位置", "SRAM", "r", 2, { role: "position", chart: true })
+reg(56, "position", "当前位置", "SRAM", "r", 2, { role: "position", chart: true })
+//   ↑地址  ↑id       ↑中文名
 ```
 
 | 字段 | 作用 |
 | --- | --- |
 | 地址 | 读写的起始地址。参数页按这个地址读、写。 |
-| 名称 | 界面和曲线上的中文名。新名字要加入译文表。 |
+| 名称 | 界面上显示的中文名。前面那个短名是翻译键，改中文不用改它。 |
 | 区域 | 目前只作为说明，例如 `EPROM` 或 `SRAM`。软件不会因为区域是 EPROM 就自动解锁。 |
 | 读写 | `r` 只读，`rw` 可在参数页写入。 |
 | 长度 | 字节数，1 到 8。 |
@@ -266,15 +267,66 @@ buttons: [
 
 ## 译文
 
-`extension.js` 里的中文按钮、寄存器名、资料名和型号说明都要能被翻译。型号说明按 `id` 写在 `extensions/locale-source.mjs` 的 `models`。其余中文写在 `strings`，顺序固定为英文、西班牙文、俄文、日文。同一句中文只写一次。
+界面文字写两段：**前面的短名是稳定的翻译键，后面的中文是原文**。
 
-然后运行：
+```js
+reg(56, "position", "当前位置", "SRAM", "r", 2, { role: "position", chart: true })
+//       ↑ id         ↑ 中文原文，也就是 zh 的取值
+{ id: "move", group: "motion", label: "转到", key: "btn.move" }
+//                                          ↑ 可复用键
+```
+
+译文的键分四种，前缀决定去哪个文件找：
+
+| 前缀 | 用在哪 | 例子 |
+| --- | --- | --- |
+| `reg.` | 寄存器 | `reg.position`、`reg.torqueEnable` |
+| `btn.` | 按钮、`extraActions` | `btn.move`、`btn.factoryReset` |
+| `res.` | 资料 | `res.userGuide`、`res.protocol` |
+| `model.` | 型号说明 | `model.xr-3230.desc` |
+| `cap.` | 首页能力标签 | `cap.position`、`cap.center`，由软件按 `role` 生成 |
+
+### 怎么起 id
+
+id 只描述“这是什么”，**不要带地址、单位、型号**。地址和单位会变，id 变了译文就断。
+
+| 好 | 差 | 原因 |
+| --- | --- | --- |
+| `position` | `addr56` | 地址一改就断 |
+| `temperature` | `temperatureCelsius` | 单位交给 `unit` 字段显示 |
+| `minAngleLimit` | `minAngleLimit01deg` | 同上 |
+
+### 译文放哪
+
+```text
+extensions/i18n/common/{zh,en,es,ru,ja}.json   跨型号共用的按钮、资料、能力标签
+extensions/i18n/<型号>/{zh,en,es,ru,ja}.json   型号说明、本型号独有的寄存器
+```
+
+`<型号>` 是 `getInfo().id` 去掉 `xr-` 前缀。中文原文和 `extension.js` 里写的必须一字不差，脚本会核对。
+
+改一句中文的写法时，两处一起改：`extension.js` 里的原文，和 `i18n/*/zh.json` 里的值。**只改中文不会丢译文**，因为键没变。
+
+### 生成
 
 ```text
 node extensions/build-catalog.mjs
 ```
 
-有中文显示文字没有译文时，脚本会失败。软件缺译文时显示原来的中文。
+产物是 `catalog.json` 和 `locales/<locale>.json`，不要手改。
+
+下面任何一条不满足，脚本会列出问题并以退出码 1 结束：
+
+- 寄存器没写 id，或 id 里带地址、单位、中文
+- 某个 `key` / `id` 在公开词表里查不到对应的键
+- 任一语言缺译文
+- 某条译文的占位符（`{name}`）和原文对不上
+- **孤儿译文**：词表里有、但没有任何扩展在用。多半是代码里改了 id 而词表没跟着改
+- 同一个 id 在两个型号里对应不同的中文（措辞必须统一）
+- `i18n/<型号>/zh.json` 里的原文和 `extension.js` 里写的不一致
+
+这些检查跑在生成目录之前，所以提交一个对不上的改动，CI 会直接失败，不会让译文在用户那里静默失效。
+
 
 ## 提交
 

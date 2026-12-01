@@ -1,0 +1,23 @@
+{
+  "model.xr-sy15a.desc": "SY15A bus servo for humanoid robots. ID, baud rate, and torque can be changed. The parameter table is readable and writable, and monitoring includes current.",
+  "reg.id": "ID",
+  "reg.stallProtectionTime": "Stall protection time",
+  "reg.minAngleLimit": "Minimum angle limit",
+  "reg.maxAngleLimit": "Maximum angle limit",
+  "reg.temperatureProtectionThreshold": "Temperature protection threshold",
+  "reg.minVoltage": "Minimum input voltage",
+  "reg.maxVoltage": "Maximum input voltage",
+  "reg.maxTorque": "Maximum torque",
+  "reg.unloadCondition": "Unload condition",
+  "reg.centerAdjust": "Center adjustment",
+  "reg.baud": "Baud rate",
+  "reg.torqueEnable": "Torque switch",
+  "reg.targetPosition": "Target position",
+  "reg.runTime": "Run time",
+  "reg.current": "Current current",
+  "reg.lock": "Lock flag",
+  "reg.position": "Position",
+  "reg.speed": "Current speed",
+  "reg.voltage": "Voltage",
+  "reg.temperature": "Temperature"
+}

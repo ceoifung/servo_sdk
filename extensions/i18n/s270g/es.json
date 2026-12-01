@@ -1,0 +1,23 @@
+{
+  "model.xr-s270g.desc": "Servo S270G (descatalogado). El ID, la velocidad en baudios, el par y el centro se pueden cambiar y se guardan. La supervisión incluye corriente.",
+  "reg.id": "ID",
+  "reg.baud": "Velocidad en baudios",
+  "reg.angleLimit": "Límite de ángulo (0,1°)",
+  "reg.replyDelay": "Retardo de respuesta (50 µs)",
+  "reg.maxSpeed": "Velocidad máxima de giro",
+  "reg.maxOperatingCurrent": "Corriente máxima de trabajo (0,1 A)",
+  "reg.maxPwmOutput": "Salida PWM máxima",
+  "reg.controlResolution": "Resolución de control (0,1°)",
+  "reg.stallProtectionWindow": "Tiempo de detección de bloqueo (0,1 s)",
+  "reg.voltageProtectionThreshold": "Umbral de protección de voltaje (0,1 V)",
+  "reg.currentProtectionThreshold": "Umbral de protección de corriente (0,1 A)",
+  "reg.temperatureProtectionThreshold": "Umbral de protección de temperatura (0,1 °C)",
+  "reg.torqueEnable": "Interruptor de par",
+  "reg.targetPosition": "Posición objetivo",
+  "reg.status": "Estado actual",
+  "reg.position": "Posición actual",
+  "reg.speed": "Velocidad actual",
+  "reg.current": "Corriente actual",
+  "reg.voltage": "Voltaje actual",
+  "reg.temperature": "Temperatura actual"
+}

@@ -1,0 +1,23 @@
+{
+  "model.xr-s270gab.desc": "Сервопривод S270GAB для шестиногих роботов. Положение задаётся с шагом 0,1°. ID, скорость передачи и момент можно изменить, значения сохраняются.",
+  "reg.id": "ID",
+  "reg.baud": "Скорость передачи",
+  "reg.systemConfig": "Пункты конфигурации",
+  "reg.angleTrim": "Коррекция угла",
+  "reg.angleLimit": "Ограничение угла",
+  "reg.maxSpeed": "Максимальная скорость вращения",
+  "reg.maxOperatingCurrent": "Максимальный рабочий ток",
+  "reg.maxPwmOutput": "Максимальный выход ШИМ",
+  "reg.pidParameters": "Параметры PID",
+  "reg.stallProtectionTime": "Время защиты от заклинивания",
+  "reg.voltageProtectionThreshold": "Порог защиты по напряжению",
+  "reg.temperatureProtectionThreshold": "Порог защиты по температуре",
+  "reg.torqueEnable": "Переключатель момента",
+  "reg.runTime": "Время поворота",
+  "reg.servoMode": "Режим сервопривода",
+  "reg.status": "Текущее состояние",
+  "reg.position": "Текущее положение",
+  "reg.speed": "Текущая скорость",
+  "reg.voltage": "Текущее напряжение",
+  "reg.temperature": "Текущая температура"
+}

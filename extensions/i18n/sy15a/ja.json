@@ -1,0 +1,23 @@
+{
+  "model.xr-sy15a.desc": "人型ロボット向けの SY15A バスサーボ。ID、ボーレート、トルクを変更できます。パラメータ表は読み書きでき、監視には電流が含まれます。",
+  "reg.id": "サーボID",
+  "reg.stallProtectionTime": "ストール保護時間",
+  "reg.minAngleLimit": "最小角度制限",
+  "reg.maxAngleLimit": "最大角度制限",
+  "reg.temperatureProtectionThreshold": "温度保護しきい値",
+  "reg.minVoltage": "電圧下限",
+  "reg.maxVoltage": "電圧上限",
+  "reg.maxTorque": "最大トルク",
+  "reg.unloadCondition": "アンロード条件",
+  "reg.centerAdjust": "中点調整",
+  "reg.baud": "ボーレート",
+  "reg.torqueEnable": "トルクスイッチ",
+  "reg.targetPosition": "目標位置",
+  "reg.runTime": "運転時間",
+  "reg.current": "現在電流",
+  "reg.lock": "ロックフラグ",
+  "reg.position": "現在位置",
+  "reg.speed": "現在速度",
+  "reg.voltage": "現在電圧",
+  "reg.temperature": "現在温度"
+}

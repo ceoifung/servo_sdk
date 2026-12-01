@@ -1,0 +1,23 @@
+{
+  "model.xr-sy15a.desc": "Servo de bus SY15A para robots humanoides. Se pueden cambiar el ID, la velocidad en baudios y el par. La tabla de parámetros se puede leer y escribir, y la supervisión incluye corriente.",
+  "reg.id": "ID del servo",
+  "reg.stallProtectionTime": "Tiempo de protección por bloqueo",
+  "reg.minAngleLimit": "Límite mínimo de ángulo",
+  "reg.maxAngleLimit": "Límite máximo de ángulo",
+  "reg.temperatureProtectionThreshold": "Umbral de protección de temperatura",
+  "reg.minVoltage": "Límite inferior de voltaje",
+  "reg.maxVoltage": "Límite superior de voltaje",
+  "reg.maxTorque": "Par máximo",
+  "reg.unloadCondition": "Condición de descarga",
+  "reg.centerAdjust": "Ajuste de centro",
+  "reg.baud": "Velocidad en baudios",
+  "reg.torqueEnable": "Interruptor de par",
+  "reg.targetPosition": "Posición objetivo",
+  "reg.runTime": "Tiempo de marcha",
+  "reg.current": "Corriente actual",
+  "reg.lock": "Indicador de bloqueo",
+  "reg.position": "Posición actual",
+  "reg.speed": "Velocidad actual",
+  "reg.voltage": "Voltaje actual",
+  "reg.temperature": "Temperatura actual"
+}
