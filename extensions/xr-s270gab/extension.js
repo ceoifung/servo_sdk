@@ -5,7 +5,7 @@ globalThis.Extension = class Extension {
       id: "xr-s270gab",
       name: "XR-S270GAB",
       description: "S270GAB舵机，主要用于六足机器人设备。位置按 0.1°，可改 ID、波特率和扭矩，修改后保存参数。",
-      version: "1.0.0",
+      version: "1.0.1",
       cover: "cover.png",
       baudrates: [9600, 19200, 38400, 57600, 115200, 230400, 460800, 500000, 1000000],
       defaultBaud: 115200,

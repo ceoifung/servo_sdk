@@ -5,7 +5,7 @@ globalThis.Extension = class Extension {
       id: "xr-sy15a",
       name: "XR-SY15A",
       description: "SY15A总线舵机，主要用于人形机器人设备。可改 ID、波特率和扭矩，参数表可读写，监控含电流。",
-      version: "1.0.0",
+      version: "1.0.1",
       cover: "cover.png",
       baudrates: [9600, 38400, 57600, 76800, 115200, 128000, 250000, 500000, 1000000],
       defaultBaud: 115200,
