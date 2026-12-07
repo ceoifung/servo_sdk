@@ -1,11 +1,11 @@
 globalThis.Extension = class Extension {
   getInfo() {
-    const save = { address: 46, data: [241, 242, 243, 244], id: "broadcast" };
+    const save = { address: 46, data: [241, 242, 243, 244], id: "253" };
     return {
       id: "xr-gdcm",
       name: "XR-GDCM",
       description: "30KG磁编码舵机。协议与 XR-S270GAB 相同，位置按 0.1°。可以把当前位置设为零位，也可改 ID、波特率和扭矩，修改后保存参数。",
-      version: "1.0.0",
+      version: "1.0.1",
       cover: "cover.png",
       baudrates: [9600, 19200, 38400, 57600, 115200, 230400, 460800, 500000, 1000000],
       defaultBaud: 115200,
@@ -17,7 +17,7 @@ globalThis.Extension = class Extension {
         move: { address: 65, fields: [{ field: "position", size: 2, signed: true }, { field: "time", size: 2 }] },
         torqueOn: { address: 64, data: [3] },
         torqueOff: { address: 64, data: [0] },
-        setCenter: { address: 19, data: [165, 165] },
+        setCenter: { address: 19, data: [165, 165], follow: [save] },
         setId: { address: 16, size: 2, follow: [save] },
         setBaud: { address: 17, size: 2, encode: "div100", follow: [save] },
         factoryReset: { address: 47, data: [241, 242, 243, 244], id: "253" }

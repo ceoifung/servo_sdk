@@ -264,7 +264,7 @@ buttons: [
 | XR-SY15A | `xr-sy15a` | `v1`，大端，发送 `FF FF`，接收 `FF F5` | 无 | `map`，`reboot` | 无 |
 | XR-S270G | `xr-s270g` | `v2`，小端 | 无 | `div100`，`reboot`，随后保存 | 地址 46 写 `F1 F2 F3 F4`。改 ID 后发给新 ID。 |
 | XR-S270GAB | `xr-s270gab` | `rc`，小端 | 无 | `div100`，不切换、不提示上电，随后保存 | 同样四个字节，但发给广播，帧是瑞晟命令。 |
-| XR-GDCM | `xr-gdcm` | 与 XR-S270GAB 相同 | 无 | 与 XR-S270GAB 相同 | 与 XR-S270GAB 相同。设置中值是命令 `0x13` 写 `A5 A5`，把当前位置设为零位。 |
+| XR-GDCM | `xr-gdcm` | 与 XR-S270GAB 相同 | 无 | 与 XR-S270GAB 相同 | 发给 `0xFD`，命令 `0x2E` 写 `F1 F2 F3 F4`。设置中值是命令 `0x13` 写 `A5 A5`，随后保存。 |
 
 ## 译文
 
