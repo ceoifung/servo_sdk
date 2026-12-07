@@ -226,27 +226,37 @@ def write_page(path, title, body, home, catalog):
         handle.write(PAGE.format(title=html.escape(title), body=body, home=home, catalog=catalog))
 
 
-def main():
+def render_dir(directory, home, catalog, label):
     pages = []
-    for name in sorted(os.listdir(DOC)):
+    for name in sorted(os.listdir(directory)):
         if not name.endswith(".md"):
             continue
-        source_path = os.path.join(DOC, name)
-        with open(source_path, encoding="utf-8") as handle:
+        with open(os.path.join(directory, name), encoding="utf-8") as handle:
             source = handle.read()
         stem = name[:-3]
         title = title_of(source, stem)
         body = render_markdown(rewrite_links(source, ""))
-        write_page(os.path.join(DOC, f"{stem}.html"), title, body, "index.html" if stem == "index" else "index.html", "../extensions/catalog.json")
-        pages.append((stem, title))
-        print(f"doc/{stem}.html")
+        write_page(os.path.join(directory, f"{stem}.html"), title, body, home, catalog)
+        pages.append(stem)
+        print(f"{label}{stem}.html")
+    return pages
 
-    index_source = open(os.path.join(DOC, "index.md"), encoding="utf-8").read()
+
+def main():
+    pages = render_dir(DOC, "index.html", "../extensions/catalog.json", "doc/")
+    if "index" not in pages:
+        raise SystemExit("doc/index.md is required")
+    protocols = os.path.join(DOC, "protocols")
+    if os.path.isdir(protocols):
+        protocol_pages = render_dir(protocols, "../index.html", "../../extensions/catalog.json", "doc/protocols/")
+        if "index" not in protocol_pages:
+            raise SystemExit("doc/protocols/index.md is required")
+
+    with open(os.path.join(DOC, "index.md"), encoding="utf-8") as handle:
+        index_source = handle.read()
     index_body = render_markdown(rewrite_links(index_source, "doc/"))
     write_page(os.path.join(ROOT, "index.html"), title_of(index_source, "小R 舵机扩展"), index_body, "index.html", "extensions/catalog.json")
     print("index.html")
-    if not any(stem == "index" for stem, _title in pages):
-        raise SystemExit("doc/index.md is required")
 
 
 if __name__ == "__main__":
