@@ -1,0 +1,8 @@
+{
+  "model.xr-gdcm.desc": "Servo de 30 kg con encoder magnético. Usa el mismo protocolo que el XR-S270GAB y la posición está en unidades de 0,1°. La posición actual se puede fijar como cero. El ID, la velocidad en baudios y el par se pueden cambiar y se guardan.",
+  "reg.systemConfig": "Opciones del sistema",
+  "reg.angleTrim": "Ajuste de ángulo",
+  "reg.pidParameters": "Parámetros PID",
+  "reg.stallProtectionTime": "Tiempo de protección por bloqueo",
+  "reg.servoMode": "Modo del servo"
+}

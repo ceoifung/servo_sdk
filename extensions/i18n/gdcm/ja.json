@@ -1,0 +1,8 @@
+{
+  "model.xr-gdcm.desc": "30kg の磁気エンコーダサーボです。通信プロトコルは XR-S270GAB と同じで、位置の単位は 0.1° です。現在位置をゼロ点に設定できます。ID、ボーレート、トルクは変更後に保存されます。",
+  "reg.systemConfig": "システム設定項目",
+  "reg.angleTrim": "角度調整",
+  "reg.pidParameters": "PIDパラメータ",
+  "reg.stallProtectionTime": "ストール保護時間",
+  "reg.servoMode": "サーボモード"
+}

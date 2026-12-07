@@ -1,0 +1,8 @@
+{
+  "model.xr-gdcm.desc": "30 kg magnetic-encoder servo. It uses the same protocol as the XR-S270GAB, and position is in units of 0.1°. The current position can be set as zero. ID, baud rate, and torque can be changed and are saved.",
+  "reg.systemConfig": "System configuration",
+  "reg.angleTrim": "Angle adjustment",
+  "reg.pidParameters": "PID parameters",
+  "reg.stallProtectionTime": "Stall protection time",
+  "reg.servoMode": "Servo mode"
+}

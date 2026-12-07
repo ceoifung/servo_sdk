@@ -20,7 +20,7 @@ const i18nRoot = path.join(root, "i18n");
 const localeNames = ["en", "es", "ru", "ja"];
 const locales = ["zh", ...localeNames];
 const roles = ["position", "speed", "torque", "voltage", "temperature", "current"];
-const preferred = ["xr-3230", "xr-d029", "xr-s270", "xr-s270e", "xr-sy15a", "xr-s270g", "xr-s270gab"];
+const preferred = ["xr-3230", "xr-d029", "xr-s270", "xr-s270e", "xr-sy15a", "xr-s270g", "xr-s270gab", "xr-gdcm"];
 
 const errors = [];
 const warn = [];
