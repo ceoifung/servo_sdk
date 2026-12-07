@@ -14,8 +14,11 @@ import { access, mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
+import { assembleDrivers } from "./build-drivers.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)));
+const assembled = await assembleDrivers();
+if (assembled.length) console.log(assembled.map((line) => `拼好 ${line}`).join("\n"));
 const i18nRoot = path.join(root, "i18n");
 const localeNames = ["en", "es", "ru", "ja"];
 const locales = ["zh", ...localeNames];
@@ -59,7 +62,7 @@ function capability(name) {
 
 const extensions = [];
 for (const entry of await readdir(root, { withFileTypes: true })) {
-  if (!entry.isDirectory() || entry.name === "i18n" || entry.name === "locales") continue;
+  if (!entry.isDirectory() || ["i18n", "locales", "codecs"].includes(entry.name)) continue;
   const file = path.join(root, entry.name, "extension.js");
   try {
     await access(file);
@@ -140,6 +143,13 @@ for (const { dir, info } of extensions) {
     }
     checkKey(scope, `reg.${register.id}`, register.name, `${scope} 寄存器 ${register.id}`);
   }
+  for (const line of info.rows || []) {
+    if (!line.id) {
+      errors.push(`${scope}: 参数行「${line.name}」缺少稳定 id`);
+      continue;
+    }
+    checkKey(scope, `reg.${line.id}`, line.name, `${scope} 参数行 ${line.id}`);
+  }
 
   for (const role of roles) {
     const key = `cap.${role}`;
@@ -199,7 +209,7 @@ if (errors.length) {
 const entries = [];
 for (const { dir, info } of scopes.values()) {
   const byRole = new Map();
-  for (const register of info.registers || []) {
+  for (const register of [...(info.registers || []), ...(info.rows || [])]) {
     if (roles.includes(register.role) && !byRole.has(register.role)) byRole.set(register.role, capability(register.name));
   }
   // capabilities 只用于本地调试，软件按 role 自己生成，不进目录

@@ -1,8 +1,10 @@
 # 舵机扩展开发说明
 
-一个型号是一个目录，里面有 `extension.js` 和封面。软件只调用 `Extension.getInfo()`，读出型号说明、寄存器和操作，再由软件自己组帧、收发和刷新界面。
+一个型号是一个目录，里面有 `spec.js`、生成出来的 `extension.js` 和封面。型号差异写在 `spec.js`：名称、波特率、广播号、按钮、参数行和读写规则。组帧分两份共用代码，`extensions/codecs/memory.js` 给内存表舵机，`extensions/codecs/ruicheng.js` 给高德诚帧。`node extensions/build-catalog.mjs` 会把 `spec.js` 和对应的组帧拼成 `extension.js`。软件没有模块导入，所以发布和加载的仍是这一个文件，不要手改它。
 
-扩展不负责串口循环，也不要在 `extension.js` 里写界面或翻译表。中文是显示文字的原文，译文放在 `extensions/i18n/`，详见下面的「译文」。`extensions/catalog.json` 和 `extensions/locales/` 由 `node extensions/build-catalog.mjs` 生成，不要手改。
+`apiVersion` 缺省是 1：软件只调用 `getInfo()`，自己组帧。`apiVersion: 2` 时，扩展自己实现 `encode`、`decode` 和 `plan`，校验、字节序和一条命令里的多个数都由扩展解释。参数页如果声明了 `rows`，就按这些行显示，数值来自 `plan("readParameters")` 最后一帧 `decode` 返回的 `{ rows: [{ id, value }] }`，文本用 `text`。写入走 `plan("writeParameter")`，参数是 `{ id, row, value }`。没有 `rows` 的型号仍按寄存器地址读写。
+
+扩展不负责串口循环，也不要在声明里写界面或翻译表。中文是显示文字的原文，译文放在 `extensions/i18n/`，详见下面的「译文」。`extensions/catalog.json`、`extensions/locales/` 和各目录的 `extension.js` 由 `node extensions/build-catalog.mjs` 生成，不要手改。
 
 ## 软件会自动做的事
 
@@ -304,9 +306,9 @@ extensions/i18n/common/{zh,en,es,ru,ja}.json   跨型号共用的按钮、资料
 extensions/i18n/<型号>/{zh,en,es,ru,ja}.json   型号说明、本型号独有的寄存器
 ```
 
-`<型号>` 是 `getInfo().id` 去掉 `xr-` 前缀。中文原文和 `extension.js` 里写的必须一字不差，脚本会核对。
+`<型号>` 是 `getInfo().id` 去掉 `xr-` 前缀。中文原文和 `spec.js` 里写的必须一字不差，脚本会核对。
 
-改一句中文的写法时，两处一起改：`extension.js` 里的原文，和 `i18n/*/zh.json` 里的值。**只改中文不会丢译文**，因为键没变。
+改一句中文的写法时，两处一起改：`spec.js` 里的原文，和 `i18n/*/zh.json` 里的值。**只改中文不会丢译文**，因为键没变。
 
 ### 生成
 
@@ -324,7 +326,7 @@ node extensions/build-catalog.mjs
 - 某条译文的占位符（`{name}`）和原文对不上
 - **孤儿译文**：词表里有、但没有任何扩展在用。多半是代码里改了 id 而词表没跟着改
 - 同一个 id 在两个型号里对应不同的中文（措辞必须统一）
-- `i18n/<型号>/zh.json` 里的原文和 `extension.js` 里写的不一致
+- `i18n/<型号>/zh.json` 里的原文和 `spec.js` 里写的不一致
 
 这些检查跑在生成目录之前，所以提交一个对不上的改动，CI 会直接失败，不会让译文在用户那里静默失效。
 
@@ -332,7 +334,7 @@ node extensions/build-catalog.mjs
 ## 提交
 
 1. Fork 本仓库，复制一个协议相同的型号目录。
-2. 改 `getInfo()`。封面放在同一目录，文件名用 `cover.png`、`cover.jpg`、`cover.jpeg` 或 `cover.webp`。
+2. 改 `spec.js`。`protocol.family` 为 `rc` 时用高德诚组帧，其余用内存表组帧。封面放在同一目录，文件名用 `cover.png`、`cover.jpg`、`cover.jpeg` 或 `cover.webp`。
 3. 补译文，运行上面的目录脚本。
 4. 发起 Pull Request。合并后，GitHub Pages 会发布新的订阅目录。
 
