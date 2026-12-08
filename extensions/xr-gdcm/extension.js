@@ -4,7 +4,7 @@ const SPEC = {
   id: "xr-gdcm",
   name: "XR-GDCM",
   description: "30KG磁编码舵机。协议与 XR-S270GAB 相同，位置按 0.1°。可以把当前位置设为零位，也可改 ID、波特率和扭矩，修改后保存参数。",
-  version: "2.1.1",
+  version: "2.1.2",
   cover: "cover.png",
   setCenter: true,
   baudrates: [9600, 19200, 38400, 57600, 115200, 230400, 460800, 500000, 1000000],
@@ -248,6 +248,7 @@ globalThis.Extension = class Extension {
     if (ctx.what) this.bag[ctx.what] = params;
     let value = ctx.what === "ping" ? true : null;
     if (ctx.poll) value = { samples: samplesFrom(params) };
+    else if (ctx.what && ctx.what !== "ping" && ctx.what !== "save") value = { rows: rowsFrom(this.bag) };
     else if (ctx.final) value = { rows: rowsFrom(this.bag) };
     return { status: "frame", consumed: len, matched: true, value };
   }
@@ -258,7 +259,7 @@ function view(id, name, access, unit, extra) {
 }
 
 function step(id, command, what, final, poll) {
-  return { kind: "request", request: { operation: "rc", args: { id, command, what, final, poll } } };
+  return { kind: "request", optional: !poll, request: { operation: "rc", args: { id, command, what, final, poll } } };
 }
 
 function saveStep() {

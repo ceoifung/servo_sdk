@@ -113,6 +113,7 @@ globalThis.Extension = class Extension {
     if (ctx.what) this.bag[ctx.what] = params;
     let value = ctx.what === "ping" ? true : null;
     if (ctx.poll) value = { samples: samplesFrom(params) };
+    else if (ctx.what && ctx.what !== "ping" && ctx.what !== "save") value = { rows: rowsFrom(this.bag) };
     else if (ctx.final) value = { rows: rowsFrom(this.bag) };
     return { status: "frame", consumed: len, matched: true, value };
   }
@@ -123,7 +124,7 @@ function view(id, name, access, unit, extra) {
 }
 
 function step(id, command, what, final, poll) {
-  return { kind: "request", request: { operation: "rc", args: { id, command, what, final, poll } } };
+  return { kind: "request", optional: !poll, request: { operation: "rc", args: { id, command, what, final, poll } } };
 }
 
 function saveStep() {

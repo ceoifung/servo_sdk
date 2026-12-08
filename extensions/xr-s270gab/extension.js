@@ -4,7 +4,7 @@ const SPEC = {
   id: "xr-s270gab",
   name: "XR-S270GAB",
   description: "S270GAB舵机，主要用于六足机器人设备。位置按 0.1°，可改 ID、波特率和扭矩，修改后保存参数。",
-  version: "2.0.2",
+  version: "2.0.3",
   cover: "cover.png",
   setCenter: false,
   baudrates: [9600, 19200, 38400, 57600, 115200, 230400, 460800, 500000, 1000000],
@@ -246,6 +246,7 @@ globalThis.Extension = class Extension {
     if (ctx.what) this.bag[ctx.what] = params;
     let value = ctx.what === "ping" ? true : null;
     if (ctx.poll) value = { samples: samplesFrom(params) };
+    else if (ctx.what && ctx.what !== "ping" && ctx.what !== "save") value = { rows: rowsFrom(this.bag) };
     else if (ctx.final) value = { rows: rowsFrom(this.bag) };
     return { status: "frame", consumed: len, matched: true, value };
   }
@@ -256,7 +257,7 @@ function view(id, name, access, unit, extra) {
 }
 
 function step(id, command, what, final, poll) {
-  return { kind: "request", request: { operation: "rc", args: { id, command, what, final, poll } } };
+  return { kind: "request", optional: !poll, request: { operation: "rc", args: { id, command, what, final, poll } } };
 }
 
 function saveStep() {
