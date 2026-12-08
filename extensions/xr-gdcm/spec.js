@@ -3,7 +3,7 @@ const SPEC = {
   id: "xr-gdcm",
   name: "XR-GDCM",
   description: "30KG磁编码舵机。协议与 XR-S270GAB 相同，位置按 0.1°。可以把当前位置设为零位，也可改 ID、波特率和扭矩，修改后保存参数。",
-  version: "2.1.0",
+  version: "2.1.1",
   cover: "cover.png",
   setCenter: true,
   baudrates: [9600, 19200, 38400, 57600, 115200, 230400, 460800, 500000, 1000000],

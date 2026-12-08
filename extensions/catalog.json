@@ -59,7 +59,7 @@
     {
       "id": "xr-s270gab",
       "name": "XR-S270GAB",
-      "version": "2.0.1",
+      "version": "2.0.2",
       "description": "S270GAB舵机，主要用于六足机器人设备。位置按 0.1°，可改 ID、波特率和扭矩，修改后保存参数。",
       "url": "xr-s270gab/extension.js",
       "cover": "xr-s270gab/cover.png"
@@ -67,7 +67,7 @@
     {
       "id": "xr-gdcm",
       "name": "XR-GDCM",
-      "version": "2.1.0",
+      "version": "2.1.1",
       "description": "30KG磁编码舵机。协议与 XR-S270GAB 相同，位置按 0.1°。可以把当前位置设为零位，也可改 ID、波特率和扭矩，修改后保存参数。",
       "url": "xr-gdcm/extension.js",
       "cover": ""

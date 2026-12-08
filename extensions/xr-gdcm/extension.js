@@ -4,7 +4,7 @@ const SPEC = {
   id: "xr-gdcm",
   name: "XR-GDCM",
   description: "30KG磁编码舵机。协议与 XR-S270GAB 相同，位置按 0.1°。可以把当前位置设为零位，也可改 ID、波特率和扭矩，修改后保存参数。",
-  version: "2.1.0",
+  version: "2.1.1",
   cover: "cover.png",
   setCenter: true,
   baudrates: [9600, 19200, 38400, 57600, 115200, 230400, 460800, 500000, 1000000],
@@ -210,10 +210,10 @@ globalThis.Extension = class Extension {
   encode(request) {
     const args = request.args || {};
     if (request.operation === "rc") return this.rc(args);
-    if (request.operation === "ping") return packet(args.id, SPEC.commands.ping, [], { what: "ping" });
-    if (request.operation === "torqueOn") return packet(args.id, SPEC.commands.torque, SPEC.commands.torqueOn.slice(), {});
-    if (request.operation === "torqueOff") return packet(args.id, SPEC.commands.torque, SPEC.commands.torqueOff.slice(), {});
-    if (request.operation === "move") return packet(args.id, SPEC.commands.move, i16(args.position).concat(u16(args.accel || 0)), {});
+    if (request.operation === "ping") return packet(args.id, SPEC.commands.ping, [], { what: "ping" }, true);
+    if (request.operation === "torqueOn") return packet(args.id, SPEC.commands.torque, SPEC.commands.torqueOn.slice(), {}, false);
+    if (request.operation === "torqueOff") return packet(args.id, SPEC.commands.torque, SPEC.commands.torqueOff.slice(), {}, false);
+    if (request.operation === "move") return packet(args.id, SPEC.commands.move, i16(args.position).concat(u16(args.accel || 0)), {}, false);
     fail("errors.unsupportedOperation");
   }
 
@@ -224,7 +224,7 @@ globalThis.Extension = class Extension {
       const field = SPEC.writes[args.row];
       data = field.what ? patch(this.bag[field.what], field, args.value) : packField(field, args.value);
     }
-    return packet(args.id, args.command, data, { what: args.what, final: !!args.final, poll: !!args.poll });
+    return packet(args.id, args.command, data, { what: args.what, final: !!args.final, poll: !!args.poll }, !args.write);
   }
 
   decode(input) {
@@ -239,6 +239,8 @@ globalThis.Extension = class Extension {
     if (checksum(buf.slice(0, len - 1)) !== buf[len - 1]) return { status: "discard", consumed: 1 };
     const params = buf.slice(4, len - 1);
     const ctx = input.context || {};
+    const want = ctx.command;
+    if (want != null && (buf[3] & 127) !== (want & 127)) return { status: "frame", consumed: len, matched: false };
     if (buf[3] === 0x80) {
       const value = ctx.poll ? { samples: [] } : ctx.final ? { rows: rowsFrom(this.bag) } : null;
       return { status: "frame", consumed: len, value };
@@ -263,10 +265,11 @@ function saveStep() {
   return { kind: "request", request: { operation: "rc", args: { id: SPEC.superId, command: SPEC.commands.save, what: "save", write: true, data: SPEC.commands.marker.slice() } } };
 }
 
-function packet(id, command, data, context) {
+function packet(id, command, data, context, expect) {
   const body = [0xAB, id & 255, (5 + data.length) & 255, command & 255].concat(data);
   body.push(checksum(body));
-  return { tx: body, expectResponse: (id & 255) !== SPEC.broadcastId, timeoutMs: 120, context: Object.assign({ id: id & 255, command: command & 255 }, context) };
+  const wait = expect !== false && (id & 255) !== SPEC.broadcastId;
+  return { tx: body, expectResponse: wait, timeoutMs: 120, context: Object.assign({ id: id & 255, command: command & 255 }, context) };
 }
 
 function checksum(data) {
