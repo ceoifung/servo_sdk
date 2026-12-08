@@ -11,7 +11,7 @@
 | 路径 | 作用 |
 | --- | --- |
 | `extensions/<目录>/spec.js` | 这个型号的声明：名称、波特率、广播号、按钮、参数行。组帧不写在这里。 |
-| `extensions/codecs/` | 共用组帧。`memory.js` 是内存表，`ruicheng.js` 是高德诚帧。 |
+| `extensions/codecs/` | 共用组帧。`memory.js` 是内存表，`ruicheng.js` 是 `family` 为 `rc` 的型号。 |
 | `extensions/<目录>/extension.js` | 由 `spec.js` 和对应组帧拼成，软件加载这个文件。不要手改。字段怎么被执行，见 [舵机扩展开发说明](doc/extension.md)。 |
 | `extensions/<目录>/cover.png` | 封面。也接受 `cover.jpg`、`cover.jpeg`、`cover.webp`。 |
 | `extensions/i18n/common/*.json` | 跨型号共用的按钮、资料、能力标签译文。 |
@@ -24,7 +24,7 @@
 ## 提交新型号
 
 1. Fork 本仓库，复制一个相近型号的目录，例如 `extensions/xr-3230`。
-2. 修改 `spec.js`：`id`、`name`、`description`、`version`、波特率、运动范围、`operations`、`buttons` 和 `rows`。`chart: true` 的行会进入曲线。`protocol.family` 为 `rc` 时走高德诚组帧，其余走内存表组帧。
+2. 修改 `spec.js`：`id`、`name`、`description`、`version`、波特率、运动范围、`operations`、`buttons` 和 `rows`。`chart: true` 的行会进入曲线。`protocol.family` 为 `rc` 时走 `ruicheng.js`，其余走内存表组帧。
 3. 换上该型号的封面。
 4. 新建 `extensions/i18n/<型号>/` 五个文件（`zh`、`en`、`es`、`ru`、`ja`），放这个型号的说明和独有寄存器。按钮和公共资料复用 `common/` 里的键，不用重写。起键名和改译文的规则见 [译文](doc/extension.md#译文)。
 5. 运行 `node extensions/build-catalog.mjs`。它会重写目录和语言文件；缺译文、键对不上、孤儿译文都会让它失败并列出原因。

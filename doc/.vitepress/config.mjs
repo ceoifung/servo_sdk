@@ -44,36 +44,14 @@ export default defineConfig({
         text: "型号协议",
         items: [
           { text: "协议目录", link: "/protocols/" },
-          {
-            text: "德晟 DS v5.4.1",
-            collapsed: false,
-            items: [
-              { text: "XR-S270", link: "/protocols/xr-s270" },
-              { text: "XR-S270E", link: "/protocols/xr-s270e" },
-            ],
-          },
-          {
-            text: "Robotis 协议 1.0",
-            collapsed: false,
-            items: [
-              { text: "XR-3230", link: "/protocols/xr-3230" },
-              { text: "XR-D029", link: "/protocols/xr-d029" },
-              { text: "XR-SY15A", link: "/protocols/xr-sy15a" },
-            ],
-          },
-          {
-            text: "Robotis 协议 2.0",
-            collapsed: false,
-            items: [{ text: "XR-S270G", link: "/protocols/xr-s270g" }],
-          },
-          {
-            text: "高德诚 V2.4",
-            collapsed: false,
-            items: [
-              { text: "XR-S270GAB", link: "/protocols/xr-s270gab" },
-              { text: "XR-GDCM", link: "/protocols/xr-gdcm" },
-            ],
-          },
+          { text: "XR-S270", link: "/protocols/xr-s270" },
+          { text: "XR-S270E", link: "/protocols/xr-s270e" },
+          { text: "XR-3230", link: "/protocols/xr-3230" },
+          { text: "XR-D029", link: "/protocols/xr-d029" },
+          { text: "XR-SY15A", link: "/protocols/xr-sy15a" },
+          { text: "XR-S270G", link: "/protocols/xr-s270g" },
+          { text: "XR-S270GAB", link: "/protocols/xr-s270gab" },
+          { text: "XR-GDCM", link: "/protocols/xr-gdcm" },
         ],
       },
     ],
