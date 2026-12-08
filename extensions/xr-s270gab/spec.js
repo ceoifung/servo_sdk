@@ -1,9 +1,9 @@
-// 型号声明。组帧在 codecs/ruicheng.js。发布用的 extension.js 由目录脚本拼出，不要手改。
+// 型号声明。组帧在 codecs/command.js。发布用的 extension.js 由目录脚本拼出，不要手改。
 const SPEC = {
   id: "xr-s270gab",
   name: "XR-S270GAB",
   description: "S270GAB舵机，主要用于六足机器人设备。位置按 0.1°，可改 ID、波特率和扭矩，修改后保存参数。",
-  version: "2.0.3",
+  version: "2.0.4",
   cover: "cover.png",
   setCenter: false,
   baudrates: [9600, 19200, 38400, 57600, 115200, 230400, 460800, 500000, 1000000],

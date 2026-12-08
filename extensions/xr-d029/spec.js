@@ -3,7 +3,7 @@ const SPEC = {
   "id": "xr-d029",
   "name": "XR-D029",
   "description": "D029总线舵机(用于Corgi Dog)。参数可读写，监控有位置、速度、负载、电压和温度。",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "cover": "cover.png",
   "baudrates": [
     500000,

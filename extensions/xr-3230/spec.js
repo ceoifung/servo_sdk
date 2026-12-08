@@ -3,7 +3,7 @@ const SPEC = {
   "id": "xr-3230",
   "name": "XR-3230",
   "description": "3230总线舵机。参数表可读写，监控包含位置、速度、负载、电压、温度和电流。",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "cover": "cover.png",
   "baudrates": [
     1000000,

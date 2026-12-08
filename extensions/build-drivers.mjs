@@ -9,7 +9,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)));
 export async function assembleDrivers() {
   const codecs = {
     memory: await readFile(path.join(root, "codecs", "memory.js"), "utf8"),
-    ruicheng: await readFile(path.join(root, "codecs", "ruicheng.js"), "utf8")
+    command: await readFile(path.join(root, "codecs", "command.js"), "utf8")
   };
   const written = [];
   for (const entry of await readdir(root, { withFileTypes: true })) {
@@ -23,7 +23,7 @@ export async function assembleDrivers() {
     }
     const family = spec.match(/family"?\s*:\s*"([^"]+)"/);
     if (!family) throw new Error(`${entry.name}/spec.js 没有 protocol.family`);
-    const codecName = family[1] === "rc" ? "ruicheng" : "memory";
+    const codecName = family[1] === "rc" ? "command" : "memory";
     const codec = codecs[codecName];
     if (!codec) throw new Error(`${entry.name} 的协议族 ${family[1]} 没有共用组帧`);
     const banner = `// 由 spec.js 与 codecs/${codecName}.js 生成。改型号请编辑 spec.js，然后运行 node extensions/build-catalog.mjs。\n`;

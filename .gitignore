@@ -1,3 +1,7 @@
+# 由 spec.js、组帧和 i18n 词表生成。发布工作流和软件的 npm run dev:test 会重建。
+extensions/*/extension.js
+extensions/catalog.json
+extensions/locales/
 index.html
 doc/*.html
 doc/protocols/*.html

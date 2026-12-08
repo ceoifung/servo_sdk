@@ -1,10 +1,10 @@
 # 舵机扩展开发说明
 
-一个型号是一个目录，里面有 `spec.js`、生成出来的 `extension.js` 和封面。型号差异写在 `spec.js`：名称、波特率、广播号、按钮、参数行和读写规则。组帧分两份共用代码，`extensions/codecs/memory.js` 给内存表舵机，`extensions/codecs/ruicheng.js` 给 `family` 为 `rc` 的型号。`node extensions/build-catalog.mjs` 会把 `spec.js` 和对应的组帧拼成 `extension.js`。软件没有模块导入，所以发布和加载的仍是这一个文件，不要手改它。
+一个型号是一个目录，里面有 `spec.js` 和封面。型号差异写在 `spec.js`：名称、波特率、广播号、按钮、参数行和读写规则。组帧分两份共用代码，`extensions/codecs/memory.js` 给内存表舵机，`extensions/codecs/command.js` 给按命令号组帧、`family` 为 `rc` 的型号。`node extensions/build-catalog.mjs` 会把 `spec.js` 和对应的组帧拼成 `extension.js`。这个文件不进 git。软件没有模块导入，所以发布和本地测试加载的仍是生成出来的这一个文件，不要手改它。
 
 `apiVersion` 缺省是 1：软件只调用 `getInfo()`，自己组帧。`apiVersion: 2` 时，扩展自己实现 `encode`、`decode` 和 `plan`，校验、字节序和一条命令里的多个数都由扩展解释。参数页如果声明了 `rows`，就按这些行显示，数值来自 `plan("readParameters")` 最后一帧 `decode` 返回的 `{ rows: [{ id, value }] }`，文本用 `text`。写入走 `plan("writeParameter")`，参数是 `{ id, row, value }`。没有 `rows` 的型号仍按寄存器地址读写。
 
-扩展不负责串口循环，也不要在声明里写界面或翻译表。中文是显示文字的原文，译文放在 `extensions/i18n/`，详见下面的「译文」。`extensions/catalog.json`、`extensions/locales/` 和各目录的 `extension.js` 由 `node extensions/build-catalog.mjs` 生成，不要手改。
+扩展不负责串口循环，也不要在声明里写界面或翻译表。中文是显示文字的原文，译文放在 `extensions/i18n/`，详见下面的「译文」。`extensions/catalog.json`、`extensions/locales/` 和各目录的 `extension.js` 由 `node extensions/build-catalog.mjs` 生成，不提交，不要手改。
 
 ## 软件会自动做的事
 
@@ -334,7 +334,7 @@ node extensions/build-catalog.mjs
 ## 提交
 
 1. Fork 本仓库，复制一个协议相同的型号目录。
-2. 改 `spec.js`。`protocol.family` 为 `rc` 时用 `ruicheng.js`，其余用内存表组帧。封面放在同一目录，文件名用 `cover.png`、`cover.jpg`、`cover.jpeg` 或 `cover.webp`。
+2. 改 `spec.js`。`protocol.family` 为 `rc` 时用 `command.js`，其余用内存表组帧。封面放在同一目录，文件名用 `cover.png`、`cover.jpg`、`cover.jpeg` 或 `cover.webp`。
 3. 补译文，运行上面的目录脚本。
 4. 发起 Pull Request。合并后，GitHub Pages 会发布新的订阅目录。
 

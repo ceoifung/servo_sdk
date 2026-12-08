@@ -19,5 +19,6 @@
   "cap.torque": "扭矩",
   "cap.voltage": "电压",
   "cap.temperature": "温度",
-  "cap.current": "电流"
+  "cap.current": "电流",
+  "cap.center": "中值"
 }

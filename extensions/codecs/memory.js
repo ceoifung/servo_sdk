@@ -23,7 +23,10 @@ globalThis.Extension = class Extension {
       extraActions: SPEC.extraActions,
       resources: SPEC.resources,
       registers: [],
-      rows: SPEC.rows
+      rows: SPEC.rows.map((row) => {
+        const field = SPEC.fields.find((item) => item.id === row.id);
+        return field ? Object.assign({ address: field.address }, row) : row;
+      })
     };
   }
 
@@ -42,7 +45,18 @@ globalThis.Extension = class Extension {
     if (op === "writeParameter") {
       const field = SPEC.fields.find((item) => item.id === args.row);
       if (!field || !field.access.includes("w")) fail("errors.unsupportedOperation");
-      return [writeStep(args.id, field.address, encodeNumber(args.value, field.size, field.signed, endian(), field.scale))];
+      const steps = [];
+      const keep = stored(field);
+      if (keep) steps.push(...expand(args.id, SPEC.operations.unlockEprom, args));
+      steps.push(writeStep(args.id, field.address, encodeNumber(args.value, field.size, field.signed, endian(), field.scale)));
+      if (keep) {
+        const baud = switchedBaud(field, args.value);
+        if (baud) steps.push({ kind: "baud", baud });
+        const lockId = field.id === "id" || field.role === "id" ? Math.round(args.value) : args.id;
+        steps.push(...expand(lockId, SPEC.operations.lockEprom, args));
+        steps.push({ kind: "delay", ms: 100 });
+      }
+      return steps;
     }
     if (op === "setId") return setId(args);
     if (op === "setBaud") return setBaud(args);
@@ -112,6 +126,22 @@ function writeStep(id, address, data) {
 
 function mem(args) {
   return instruction(args.id, args.instruction, args.params, args.context || {}, args.expect !== false);
+}
+
+function stored(field) {
+  const unlock = SPEC.operations.unlockEprom;
+  const lock = SPEC.operations.lockEprom;
+  const runtime = SPEC.operations.torqueOff || SPEC.operations.torqueOn;
+  if (!unlock || !lock || !runtime) return false;
+  return field.address < runtime.address && field.address !== lock.address;
+}
+
+function switchedBaud(field, value) {
+  const op = SPEC.operations.setBaud;
+  if (!op || op.apply !== "switch" || op.encode !== "index") return null;
+  if (field.address !== op.address && field.id !== "baud" && field.role !== "baud") return null;
+  const baud = SPEC.baudrates[Math.round(value) - (op.indexBase || 0)];
+  return baud > 0 ? baud : null;
 }
 
 function namedWrite(op) {
