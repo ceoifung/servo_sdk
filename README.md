@@ -21,6 +21,12 @@
 
 目录名可以和 `getInfo().id` 不同。发布地址使用目录名。
 
+## 用 AI 生成新型号
+
+安装 [servo-dev-skill](https://github.com/ceoifung/servo-dev-skill)，然后让 AI 生成扩展。克隆该仓库后，Windows 运行 `scripts/install.ps1`，macOS 和 Linux 运行 `scripts/install.sh`。脚本会把技能挂到 Cursor、Claude Code、Codex 等 agent 的技能目录。
+
+在对话里说「帮我加一个舵机型号」。AI 会询问协议、波特率和参数表，生成扩展，并检查脚本能否加载。通过之后再说「帮我提起 Pull Request」。AI 会 fork 本仓库，把 `spec.js` 和词表推到你的分支上，向 `main` 打开 Pull Request。技能自带的 `servo_sdk` 副本只用来读组帧，不要在那份副本里改规格。两种组帧都对不上时，得到的是独立的 `extension.js`，在调试软件里用「导入扩展包」打开，不进 Pull Request。
+
 ## 提交新型号
 
 1. Fork 本仓库，复制一个相近型号的目录，例如 `extensions/xr-3230`。
