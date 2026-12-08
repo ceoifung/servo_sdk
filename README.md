@@ -17,6 +17,7 @@
 | `extensions/i18n/common/*.json` | 跨型号共用的按钮、资料、能力标签译文。 |
 | `extensions/i18n/<型号>/*.json` | 这个型号的说明和独有寄存器的译文。`<型号>` 是 `id` 去掉 `xr-`。 |
 | `extensions/catalog.json`、`extensions/locales/` | 脚本生成，不要手改。 |
+| `doc/` | 文档站。扩展说明和型号协议都在这里，推送到 main 后用 VitePress 发布。 |
 
 目录名可以和 `getInfo().id` 不同。发布地址使用目录名。
 

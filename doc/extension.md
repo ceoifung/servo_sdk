@@ -338,4 +338,4 @@ node extensions/build-catalog.mjs
 3. 补译文，运行上面的目录脚本。
 4. 发起 Pull Request。合并后，GitHub Pages 会发布新的订阅目录。
 
-协议 PDF 和其他二进制资料放在 `docs/`。给开发者看的说明放在 `doc/`，页面由 `python3 gen.py` 从这些 Markdown 生成。
+协议 PDF 和其他二进制资料放在 `docs/`。给开发者看的说明放在 `doc/`，推送到 main 后由 VitePress 发布成文档站。

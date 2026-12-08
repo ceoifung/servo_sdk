@@ -1,51 +1,52 @@
-# Simple workflow for deploying static content to GitHub Pages
 name: Deploy static content to Pages
 
+# 文档站用 VitePress 构建。扩展目录仍放到同一站点，软件继续从
+# /servo_sdk/extensions/catalog.json 拉官方驱动。
 on:
-  # Runs on pushes targeting the default branch
   push:
-    branches: ["main"]
-
-  # Allows you to run this workflow manually from the Actions tab
+    branches: [main]
   workflow_dispatch:
 
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
   contents: read
   pages: write
   id-token: write
 
-# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
-# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
 concurrency:
-  group: "pages"
-  cancel-in-progress: false
+  group: pages
+  cancel-in-progress: true
 
 jobs:
-  # Single deploy job since we're just deploying
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: doc/package-lock.json
+      - name: Build extension catalog
+        run: node extensions/build-catalog.mjs
+      - name: Build site (VitePress)
+        working-directory: doc
+        run: |
+          npm ci
+          npx vitepress build
+      - name: Keep the extension catalog on the site
+        run: cp -a extensions doc/.vitepress/dist/extensions
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: doc/.vitepress/dist
+
   deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v5
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-      - name: Build extension catalog
-        run: node extensions/build-catalog.mjs
-      - name: Generate documentation pages
-        run: python3 gen.py
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v5
-        with:
-          # Upload entire repository
-          path: '.'
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v5
+      - id: deployment
+        uses: actions/deploy-pages@v4
