@@ -18,93 +18,180 @@ PAGE = """<!DOCTYPE html>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{title}</title>
   <style>
-    :root {{ color-scheme: light; }}
+    :root {{
+      color-scheme: light;
+      --bg: #fff;
+      --divider: #e2e2e3;
+      --text: #3c3c43;
+      --muted: #67676c;
+      --brand: #3451b2;
+      --nav-h: 64px;
+      --side: 272px;
+    }}
+    * {{ box-sizing: border-box; }}
     body {{
       margin: 0;
-      background: #f6f7f9;
-      color: #1c1f24;
+      background: var(--bg);
+      color: var(--text);
       font: 16px/1.7 "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
     }}
-    header {{
-      background: #fff;
-      border-bottom: 1px solid #e4e7ec;
+    .nav {{
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      height: var(--nav-h);
+      background: rgba(255, 255, 255, .9);
+      border-bottom: 1px solid var(--divider);
+      backdrop-filter: saturate(180%) blur(8px);
     }}
-    header .wrap, main {{
-      width: min(880px, 100%);
-      padding: 0 20px;
-      box-sizing: border-box;
-      margin: 0 auto;
-    }}
-    header .wrap {{
+    .nav-bar {{
+      height: 100%;
       display: flex;
-      justify-content: space-between;
-      gap: 16px;
       align-items: center;
-      padding: 16px 20px;
+      gap: 16px;
+      padding: 0 24px 0 32px;
     }}
-    header a {{ color: #0a59f7; text-decoration: none; }}
-    header strong {{ font-size: 16px; }}
-    main {{
+    .title {{
+      color: var(--text);
+      font-weight: 600;
+      font-size: 16px;
+      text-decoration: none;
+      margin-right: auto;
+    }}
+    .nav-links {{ display: flex; gap: 20px; }}
+    .nav-links a {{ color: var(--muted); font-size: 14px; font-weight: 500; text-decoration: none; }}
+    .nav-links a:hover {{ color: var(--brand); }}
+    .menu {{
+      display: none;
+      border: 1px solid var(--divider);
       background: #fff;
-      margin-top: 24px;
-      margin-bottom: 40px;
-      padding: 28px 32px 40px;
-      border: 1px solid #e4e7ec;
-      border-radius: 12px;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 13px;
+      color: var(--text);
+      cursor: pointer;
     }}
-    h1 {{ margin: 0 0 12px; font-size: 28px; line-height: 1.3; }}
-    h2 {{ margin: 32px 0 8px; font-size: 20px; }}
-    h3 {{ margin: 22px 0 6px; font-size: 16px; }}
-    p, ul, ol {{ margin: 8px 0 12px; }}
+    #menu {{ position: absolute; opacity: 0; pointer-events: none; }}
+    .layout.protocol {{ min-height: calc(100vh - var(--nav-h)); }}
+    .sidebar {{
+      position: fixed;
+      top: var(--nav-h);
+      bottom: 0;
+      left: 0;
+      width: var(--side);
+      overflow: auto;
+      padding: 24px 24px 48px 32px;
+      border-right: 1px solid var(--divider);
+      background: var(--bg);
+    }}
+    .group-title {{
+      margin: 16px 0 4px;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 24px;
+      color: var(--text);
+    }}
+    .sidebar a {{
+      display: block;
+      padding: 3px 0 3px 12px;
+      color: #476582;
+      font-size: 14px;
+      line-height: 24px;
+      text-decoration: none;
+    }}
+    .sidebar a.rail-all {{ padding-left: 0; font-weight: 600; color: var(--text); }}
+    .sidebar a:hover {{ color: var(--brand); }}
+    .sidebar a.on {{ color: var(--brand); font-weight: 600; }}
+    .layout.protocol main {{
+      margin-left: var(--side);
+      max-width: 860px;
+      padding: 32px 48px 96px;
+    }}
+    .layout.doc main {{
+      max-width: 752px;
+      margin: 0 auto;
+      padding: 32px 24px 96px;
+    }}
+    h1 {{ margin: 0 0 16px; font-size: 32px; line-height: 1.3; letter-spacing: -.02em; }}
+    h2 {{
+      margin: 40px 0 12px;
+      padding-top: 20px;
+      border-top: 1px solid var(--divider);
+      font-size: 22px;
+      line-height: 1.4;
+    }}
+    h3 {{ margin: 24px 0 8px; font-size: 17px; }}
+    p, ul, ol {{ margin: 12px 0; }}
     li {{ margin: 4px 0; }}
-    a {{ color: #0a59f7; }}
+    a {{ color: var(--brand); }}
+    a:focus-visible {{ outline: 2px solid var(--brand); outline-offset: 2px; }}
     code {{
       font-family: Consolas, "Sarasa Mono SC", monospace;
-      font-size: 0.92em;
-      background: #f2f4f7;
-      padding: 0 4px;
+      font-size: .9em;
+      background: #f6f6f7;
+      padding: 2px 5px;
       border-radius: 4px;
     }}
     pre {{
       overflow: auto;
-      background: #f6f8fa;
-      border: 1px solid #e4e7ec;
+      background: #f6f6f7;
       border-radius: 8px;
-      padding: 12px 14px;
+      padding: 14px 16px;
     }}
     pre code {{ background: transparent; padding: 0; }}
+    .sheet {{ overflow-x: auto; margin: 16px 0 24px; }}
     table {{
       width: 100%;
       border-collapse: collapse;
-      margin: 12px 0 18px;
       font-size: 14px;
+      line-height: 1.6;
     }}
     th, td {{
-      border: 1px solid #e4e7ec;
-      padding: 8px 10px;
+      border-bottom: 1px solid var(--divider);
+      padding: 10px 12px;
       text-align: left;
       vertical-align: top;
     }}
-    th {{ background: #f6f8fa; }}
+    th {{ font-weight: 600; color: var(--text); background: #f6f6f7; }}
     blockquote {{
-      margin: 12px 0;
-      padding: 8px 14px;
-      background: #f7f9fc;
-      border-left: 3px solid #0a59f7;
+      margin: 16px 0;
+      padding: 4px 16px;
+      border-left: 2px solid var(--brand);
+      color: var(--muted);
     }}
-    blockquote p {{ margin: 4px 0; }}
+    blockquote p {{ margin: 8px 0; }}
+    @media (max-width: 960px) {{
+      .menu {{ display: inline-flex; }}
+      .nav-bar {{ padding: 0 16px; }}
+      .sidebar {{
+        transform: translateX(-100%);
+        transition: transform .2s ease;
+        z-index: 30;
+        box-shadow: 8px 0 24px rgba(0, 0, 0, .06);
+      }}
+      #menu:checked ~ .layout .sidebar {{ transform: none; }}
+      .layout.protocol main {{ margin-left: 0; padding: 24px 20px 64px; }}
+    }}
   </style>
 </head>
 <body>
-  <header>
-    <div class="wrap">
-      <a href="{home}"><strong>小R 舵机扩展</strong></a>
-      <a href="{catalog}">订阅目录</a>
+  <header class="nav">
+    <div class="nav-bar">
+      <label class="menu" for="menu">目录</label>
+      <a class="title" href="{home}">小R 舵机扩展</a>
+      <div class="nav-links">
+        <a href="{protocols}">协议</a>
+        <a href="{catalog}">订阅目录</a>
+      </div>
     </div>
   </header>
-  <main>
+  <input id="menu" type="checkbox" aria-label="打开目录">
+  <div class="layout {kind}">
+{nav}
+<main>
 {body}
-  </main>
+</main>
+  </div>
 </body>
 </html>
 """
@@ -175,7 +262,7 @@ def render_markdown(source):
             for row in body:
                 table.append("<tr>" + "".join(f"<td>{inline(cell)}</td>" for cell in row) + "</tr>")
             table.append("</tbody></table>")
-            blocks.append("".join(table))
+            blocks.append(f'<div class="sheet">{"".join(table)}</div>')
             continue
         if line.startswith("#"):
             level = len(line) - len(line.lstrip("#"))
@@ -220,13 +307,42 @@ def title_of(source, fallback):
     return fallback
 
 
-def write_page(path, title, body, home, catalog):
+def write_page(path, title, body, home, catalog, protocols, nav=""):
     os.makedirs(os.path.dirname(path), exist_ok=True)
+    kind = "protocol" if nav else "doc"
     with open(path, "w", encoding="utf-8", newline="\n") as handle:
-        handle.write(PAGE.format(title=html.escape(title), body=body, home=home, catalog=catalog))
+        handle.write(PAGE.format(
+            title=html.escape(title), body=body, home=home, catalog=catalog,
+            protocols=protocols, nav=nav, kind=kind,
+        ))
 
 
-def render_dir(directory, home, catalog, label):
+def protocol_nav(index_source, current_html):
+    groups = []
+    row = re.compile(r"\|\s*\[([^\]]+)\]\(([^)]+\.md)\)\s*\|\s*([^|]+?)\s*\|")
+    for line in index_source.splitlines():
+        match = row.match(line)
+        if not match:
+            continue
+        name, href, family = (part.strip() for part in match.groups())
+        family_name = family
+        if not groups or groups[-1][0] != family_name:
+            groups.append((family_name, []))
+        groups[-1][1].append((name, href[:-3] + ".html"))
+    if not groups:
+        return ""
+    home = ' class="rail-all on"' if current_html == "index.html" else ' class="rail-all"'
+    parts = ['<aside class="sidebar">', f'<a{home} href="index.html">全部型号</a>']
+    for family_name, items in groups:
+        parts.append(f'<div class="group-title">{html.escape(family_name)}</div>')
+        for name, href in items:
+            mark = ' class="on"' if href == current_html else ""
+            parts.append(f'<a{mark} href="{html.escape(href)}">{html.escape(name)}</a>')
+    parts.append("</aside>")
+    return "\n".join(parts)
+
+
+def render_dir(directory, home, catalog, protocols, label, nav_for=None):
     pages = []
     for name in sorted(os.listdir(directory)):
         if not name.endswith(".md"):
@@ -236,26 +352,35 @@ def render_dir(directory, home, catalog, label):
         stem = name[:-3]
         title = title_of(source, stem)
         body = render_markdown(rewrite_links(source, ""))
-        write_page(os.path.join(directory, f"{stem}.html"), title, body, home, catalog)
+        nav = nav_for(f"{stem}.html") if nav_for else ""
+        write_page(os.path.join(directory, f"{stem}.html"), title, body, home, catalog, protocols, nav)
         pages.append(stem)
         print(f"{label}{stem}.html")
     return pages
 
 
 def main():
-    pages = render_dir(DOC, "index.html", "../extensions/catalog.json", "doc/")
+    pages = render_dir(DOC, "index.html", "../extensions/catalog.json", "protocols/index.html", "doc/")
     if "index" not in pages:
         raise SystemExit("doc/index.md is required")
     protocols = os.path.join(DOC, "protocols")
     if os.path.isdir(protocols):
-        protocol_pages = render_dir(protocols, "../index.html", "../../extensions/catalog.json", "doc/protocols/")
+        with open(os.path.join(protocols, "index.md"), encoding="utf-8") as handle:
+            protocol_index = handle.read()
+        protocol_pages = render_dir(
+            protocols, "../index.html", "../../extensions/catalog.json", "index.html", "doc/protocols/",
+            nav_for=lambda current: protocol_nav(protocol_index, current),
+        )
         if "index" not in protocol_pages:
             raise SystemExit("doc/protocols/index.md is required")
 
     with open(os.path.join(DOC, "index.md"), encoding="utf-8") as handle:
         index_source = handle.read()
     index_body = render_markdown(rewrite_links(index_source, "doc/"))
-    write_page(os.path.join(ROOT, "index.html"), title_of(index_source, "小R 舵机扩展"), index_body, "index.html", "extensions/catalog.json")
+    write_page(
+        os.path.join(ROOT, "index.html"), title_of(index_source, "小R 舵机扩展"), index_body,
+        "index.html", "extensions/catalog.json", "doc/protocols/index.html",
+    )
     print("index.html")
 
 
